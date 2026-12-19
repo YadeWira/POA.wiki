@@ -5,6 +5,14 @@ and published with `SHA256SUMS`
 ([releases](https://github.com/YadeWira/POA/releases)). What each one
 writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/doc/STABILITY.md).
 
+## 0.2.1 (19/12/2026)
+
+- A file is written in the oldest format that holds it. 0.2.0 wrote
+  format 2 for every file, so 0.1.0 (and libpoa 0.1.0) refused even a
+  Vorbis `.poa` whose stream was format 1's. Now a file without SILK or
+  hybrid Opus is format 1, byte for byte what 0.1.0 writes, and 0.1.0
+  opens it; only Opus speech needs 0.2.x. What 0.2.0 wrote still opens.
+
 ## 0.2.0 (18/12/2026)
 
 - Opus SILK and hybrid frames (speech) modelled to their symbols: the
