@@ -5,6 +5,22 @@ and published with `SHA256SUMS`
 ([releases](https://github.com/YadeWira/POA/releases)). What each one
 writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/doc/STABILITY.md).
 
+## 0.2.0 (18/12/2026)
+
+- Opus SILK and hybrid frames (speech) modelled to their symbols: the
+  SILK layer as libopus 1.5.2 reads it (VAD and LBRR flags, stereo
+  prediction, gains, LSFs, pitch, LTP, pulses through the shell coder,
+  signs), the CELT layer of a hybrid frame from band 17; a redundant CELT
+  frame as bytes. 20 speech files (WhatsApp, Discord, Telegram, the RFC
+  6716 test vectors, libopus at 8 to 16 kb/s): 78.91%, against 81.80% for
+  balrogg 1.7.4's default and 79.10% for its `-20`; 0.1.0 kept them as
+  bytes (about 87%).
+- The `.poa` format 2. Every `.poa` 0.1.0 wrote (format 1) still extracts
+  byte for byte; 0.1.0 refuses format 2 cleanly (`POA_E_VERSION`).
+  `tests/poa2` holds 15 files 0.2.0 wrote.
+- `poa info` counts the SILK and hybrid frames
+  (`opus_silk_frames_modelled`, `opus_silk_frames_as_bytes` in JSON).
+
 ## 0.1.0 (18/12/2026)
 
 The first release.

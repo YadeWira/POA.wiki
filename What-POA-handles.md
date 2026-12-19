@@ -6,23 +6,25 @@ the Ogg container is rebuilt byte for byte from its packets: a page costs a
 few bits (its segment count, flags, granule position, sequence number and
 CRC, each against a prediction), and the lacing is never stored.
 
-## Modelled (0.1.0)
+## Modelled (0.2.0)
 
 | what | how | test samples |
 |---|---|---|
 | **Vorbis** audio packets, every channel layout and rate | read down to their symbols (floor and residue values, codebook entries) and coded with a context-mixing model | 74 to 90% of the file at normal quality; silence and test tones 7 to 37% |
 | Vorbis header packets | the setup against a dictionary of the setups libvorbis writes, the comment header's vendor strings too | a setup of 4 to 8 KB costs a few bytes |
 | **Opus CELT** frames (music, CELT-only modes) | read down to their symbols (energies, angles, pulses) with libopus 1.5.2's bit allocation, and coded with a context-mixing model; each frame is re-encoded and compared first | 92 to 98% of real music; a packet equal to an earlier one is a reference (tones 6 to 10%) |
+| **Opus SILK and hybrid** frames (speech; since 0.2.0) | the SILK layer read down to its symbols (gains, LSFs, pitch, LTP, pulses, signs, the LBRR copies too), a hybrid frame's CELT layer from band 17; the same model; each frame re-encoded and compared first | 65 to 94% of the file; 20 speech files: 78.91% |
 | **Cover art** in comment headers (`METADATA_BLOCK_PICTURE`), Vorbis and Opus | taken out of its base64; a JPEG through [PJA](https://github.com/YadeWira/PJA) 0.9.15's codec, a PNG through [PPA](https://github.com/YadeWira/PPA) 0.7.3's | a file with a 17.6 KB JPEG cover: 60% |
 
-## As bytes (0.1.0)
+## As bytes (0.2.0)
 
 Their packets go through a byte model (contexts of the last 1 to 3 bytes,
 and a match model over every byte coded so far in the file, so a packet
 is predicted from the earlier ones), and the Ogg pages around them are
 still rebuilt:
 
-- Opus SILK and hybrid frames (speech): 88 to 91% of the file.
+- A redundant CELT frame at the end of a SILK or hybrid frame (a mode
+  switch).
 - FLAC in Ogg: about 100% (stored as it is when POA does not make it
   smaller).
 - Speex: 89 to 95% (4 corpus files: 89.45%; 7-Zip `-mx=9`: 92.8%).
@@ -31,7 +33,8 @@ still rebuilt:
 - Skeleton, Kate and other streams.
 
 `poa info FILE` says what POA does with each file: how many Vorbis
-packets and Opus frames it models and how many packets go as bytes.
+packets, Opus CELT frames and SILK and hybrid frames it models and how
+many packets go as bytes.
 
 ## Odd files
 
