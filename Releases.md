@@ -5,6 +5,17 @@ and published with `SHA256SUMS`
 ([releases](https://github.com/YadeWira/POA/releases)). What each one
 writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/doc/STABILITY.md).
 
+## 0.4.0 (19/12/2026)
+
+- A zpaq-std plugin: the codec **poa1** for `-sa`/`-sae`/`-sat`, Ogg files
+  with Vorbis audio through POA's Vorbis model. Every block carries poa1's
+  decoder in ZPAQL (33 KB), so zpaq-std without the plugin and zpaq 7.15
+  extract the archive too. 45 Ogg files of the corpus, 9.6 MB: 82.7%.
+  poa1 is frozen from this release ([[The zpaq-std plugin|The-zpaq-std-plugin]]).
+- Each release now has `poa-<version>-zpaqstd-<platform>` (the plugin)
+  and `poa-<version>-zpaqstd.tar.gz`, the sources zpaq-std vendors.
+- The `.poa` format, libpoa and the command line do not change.
+
 ## 0.3.0 (19/12/2026)
 
 - Theora video frames modelled to their symbols (block runs, modes,
