@@ -4,6 +4,8 @@ Measured 18/12/2026 on a Xeon E5-2697A v4 (Linux), every output
 extracted and compared with its input. Sizes are POA 0.2.0's. The times are
 0.1.0's, on a quiet machine (0.2.0 keeps its Vorbis and CELT code), but
 the speech set's, timed with 0.2.0 on a busier machine, every tool alike.
+The Theora, Speex and FLAC figures and the archive with 7-Zip + POA are
+0.3.0's (19/12/2026), the first release that models them.
 
 ## Against other compressors
 
@@ -49,9 +51,9 @@ repository: the corpus files are not ours to redistribute.
 | Opus music, 64 kb/s stereo | 93% |
 | Opus speech, 16 kb/s mono | 83% (0.1.0: 89%) |
 | Opus SILK stereo / hybrid, with LBRR | 86% / 91% |
-| Speex | 95% |
-| Theora with Vorbis | 72% |
-| FLAC in Ogg | stored as it is |
+| Speex | 82% (0.2.x: 95%) |
+| Theora with Vorbis | 54% (0.2.x: 72%) |
+| FLAC in Ogg, a short mono sample | 98% (0.2.x: stored as it is) |
 
 ## Against archivers
 
@@ -62,8 +64,10 @@ images, texts, programs; 24 MB). 97,331,954 bytes in all.
 
 | | 7-Zip 25.01 + POA (`-m0=POA -m1=LZMA2:d=64m`) | 7-Zip `-mx=9` | zpaq 7.15 `-m5` |
 |---|---|---|---|
-| size | **75,550,629 B (77.62%)** | 78,453,748 B (80.60%) | 76,792,963 B (78.90%) |
-| write / extract, s | 98.7 / 57.7 | **10.2 / 1.9** | 343.2 / 326.6 |
+| size | **69,594,360 B (71.50%)** | 78,453,748 B (80.60%) | 76,792,963 B (78.90%) |
+| write / extract, s | 130.8 / 49.4 | **10.2 / 1.9** | 343.2 / 326.6 |
+
+(7-Zip + POA with 0.3.0's plugin; 0.2.0's gave 75,550,629 B, 77.62%.)
 
 By kind, `poa a` against 7-Zip `-mx=9` of the same files:
 
@@ -71,8 +75,9 @@ By kind, `poa a` against 7-Zip `-mx=9` of the same files:
 |---|---|---|
 | 30 Vorbis, 11.6 MB | **83.1%** | 96.8% |
 | 11 Opus, 7.7 MB | **90.0%** | 94.8% |
-| 4 Speex, 6.3 MB | **89.5%** | 92.8% |
-| 13 Theora, 47.8 MB | **87.9%** | 89.5% |
+| 4 Speex, 6.3 MB | **77.6%** | 92.8% |
+| 13 Theora, 47.8 MB | **77.0%** | 89.5% |
+| 18 Ogg FLAC, 126 MB | **89.6%** | not measured |
 
 ## Speed and memory
 

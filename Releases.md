@@ -5,6 +5,25 @@ and published with `SHA256SUMS`
 ([releases](https://github.com/YadeWira/POA/releases)). What each one
 writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/doc/STABILITY.md).
 
+## 0.3.0 (19/12/2026)
+
+- Theora video frames modelled to their symbols (block runs, modes,
+  motion vectors, qi, DCT tokens, with the stream's own codebooks):
+  13 corpus videos, 47.8 MB, 87.90% -> 77.00%.
+- Speex packets modelled to their fields, every layer: 5 files, 6.3 MB,
+  89.45% -> 77.62%.
+- FLAC frames in Ogg modelled to their residuals, the CRCs worked out:
+  18 Ogg FLAC files of libFLAC and ffmpeg, 126 MB, 92.83% -> 89.55%.
+- The `.poa` format 3, for files with Theora, Speex or FLAC; any other
+  file is written as format 1 or 2, byte for byte as before. Everything
+  0.1.0 and 0.2.x wrote still extracts. `tests/poa3` holds 3 files 0.3.0
+  wrote.
+- libpoa: threads of one process that each code a stream no longer slow
+  each other down (a global written by the Vorbis model; 16 threads cost
+  three times the CPU of one, now the same; found by ytool). The filter's
+  calls no longer wait 100 ms each (found by pea).
+- 7-Zip with POA's plugin on a mixed folder: 77.62% -> 71.50%.
+
 ## 0.2.1 (19/12/2026)
 
 - A file is written in the oldest format that holds it. 0.2.0 wrote
