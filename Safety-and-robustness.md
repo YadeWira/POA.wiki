@@ -32,12 +32,16 @@ written.
   release's tag is not made unless that passes. Of the 400 `poa_vorbis`
   streams, 394 are refused and the other 6 (a byte the decoder never
   reads) give back the very same packets.
+- Before 0.5.0, the decoder, the compressor and the packet interface were
+  fuzzed with AFL++ (`tools/fuzz`, index checks on). What it found is
+  fixed, and the 394 cases it saved are refused or decoded without a
+  crash.
 - On 18/12/2026, 1,200 single-bit flips over the `.poa` of 3 Vorbis
   files: every one refused, none gave a wrong file. balrogg 1.7.4 on the
   same files and flips: every one refused too.
 - A `.poa` of a newer format is refused with a message saying which
-  format it is: "a .poa of format 2, which this version does not read
-  (it reads 1)".
+  format it is: "a .poa of format 5, which this version does not read
+  (it reads 1 to 4)".
 
 ## Against balrogg 1.7.4
 

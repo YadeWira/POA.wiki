@@ -1,11 +1,10 @@
 # Benchmarks
 
-Measured 18/12/2026 on a Xeon E5-2697A v4 (Linux), every output
-extracted and compared with its input. Sizes are POA 0.2.0's. The times are
-0.1.0's, on a quiet machine (0.2.0 keeps its Vorbis and CELT code), but
-the speech set's, timed with 0.2.0 on a busier machine, every tool alike.
-The Theora, Speex and FLAC figures and the archive with 7-Zip + POA are
-0.3.0's (19/12/2026), the first release that models them.
+POA 0.5.0, measured 21/12/2026 on a Xeon E5-2697A v4 (Linux), every
+output extracted and compared with its input. The sets below and the
+archive ran at the same time, each on its own cores, every tool alike.
+The figures by kind of file are 0.3.0's (19/12/2026) for all but FLAC:
+0.5.0 writes the same bytes for them.
 
 ## Against other compressors
 
@@ -14,7 +13,7 @@ whole output against its input. balrogg 1.7.4 (commit f7f2ca7, built with
 its defaults) is the other lossless recompressor of Ogg Vorbis and Opus;
 `-8` is its default effort and `-20` its highest.
 
-| set | files | size | POA 0.2.0 | balrogg `-8` | balrogg `-20` | xz `-9e` | zstd `-19` |
+| set | files | size | POA 0.5.0 | balrogg `-8` | balrogg `-20` | xz `-9e` | zstd `-19` |
 |---|---|---|---|---|---|---|---|
 | Vorbis | 45 | 9,867,467 B | 81.55% | 83.31% | **79.65%** | 98.55% | 98.49% |
 | Opus | 11 | 7,711,623 B | 89.89% | 92.58% | **87.64%** | 95.39% | 95.24% |
@@ -22,9 +21,9 @@ its defaults) is the other lossless recompressor of Ogg Vorbis and Opus;
 
 | seconds, compress / extract | POA | balrogg `-8` | balrogg `-20` | xz `-9e` | zstd `-19` |
 |---|---|---|---|---|---|
-| Vorbis | 102.0 / 54.2 | 7.6 / 6.4 | 185.4 / 233.5 | 5.9 / 0.3 | 3.3 / 0.2 |
-| Opus | 57.2 / 25.9 | 2.9 / 2.5 | 87.6 / 86.0 | 3.1 / 0.1 | 1.6 / 0.1 |
-| Opus speech | 20.7 / 8.1 | 1.4 / 1.2 | 12.3 / 12.8 | 1.5 / 0.1 | 0.5 / 0.1 |
+| Vorbis | 55.3 / 29.4 | 6.3 / 6.4 | 178.9 / 203.9 | 4.6 / 0.5 | 2.2 / 0.2 |
+| Opus | 43.6 / 18.4 | 2.6 / 2.3 | 83.0 / 83.4 | 2.8 / 0.1 | 1.5 / 0.1 |
+| Opus speech | 13.2 / 6.2 | 1.3 / 1.2 | 12.6 / 11.4 | 1.4 / 0.1 | 0.5 / 0.1 |
 
 No tool refused a file or gave a wrong one back. POA's compress time
 includes its verification (a full decode); `--no-verify` writes the same
@@ -65,9 +64,9 @@ images, texts, programs; 24 MB). 97,331,954 bytes in all.
 | | 7-Zip 25.01 + POA (`-m0=POA -m1=LZMA2:d=64m`) | 7-Zip `-mx=9` | zpaq 7.15 `-m5` |
 |---|---|---|---|
 | size | **69,594,360 B (71.50%)** | 78,453,748 B (80.60%) | 76,792,963 B (78.90%) |
-| write / extract, s | 130.8 / 49.4 | **10.2 / 1.9** | 343.2 / 326.6 |
+| write / extract, s | 82.5 / 32.8 | **10.4 / 1.8** | 307.0 / 328.2 |
 
-(7-Zip + POA with 0.3.0's plugin; 0.2.0's gave 75,550,629 B, 77.62%.)
+(0.3.0's plugin wrote the same size in 130.8 s and extracted it in 49.4.)
 
 By kind, `poa a` against 7-Zip `-mx=9` of the same files:
 
@@ -77,10 +76,10 @@ By kind, `poa a` against 7-Zip `-mx=9` of the same files:
 | 11 Opus, 7.7 MB | **90.0%** | 94.8% |
 | 4 Speex, 6.3 MB | **77.6%** | 92.8% |
 | 13 Theora, 47.8 MB | **77.0%** | 89.5% |
-| 18 Ogg FLAC, 126 MB | **89.6%** | not measured |
+| 18 Ogg FLAC, 126 MB | **82.7%** (0.4.0: 89.6%) | not measured |
 
 ## Speed and memory
 
-One thread holds one file. Vorbis: about 170 KB/s to extract and 90 KB/s
+One thread holds one file. Vorbis: about 330 KB/s to extract and 180 KB/s
 to compress with verification, about 90 MB of model tables. Opus: about
-290 KB/s to extract. `-th N` works on N files at once.
+420 KB/s to extract. `-th N` works on N files at once.

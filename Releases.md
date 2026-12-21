@@ -5,6 +5,28 @@ and published with `SHA256SUMS`
 ([releases](https://github.com/YadeWira/POA/releases)). What each one
 writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/doc/STABILITY.md).
 
+## 0.5.0 (21/12/2026)
+
+- FLAC in Ogg: a residual is coded less what adaptive filters predict from
+  the residuals before it (and, in a stereo frame, from the other
+  channel's). 18 Ogg FLAC files of libFLAC and ffmpeg, 126 MB: 89.55% ->
+  82.68%.
+- The `.poa` format 4, for files with FLAC frames; any other file is
+  written as format 1, 2 or 3, byte for byte as before. 0.4.0 and earlier
+  refuse format 4 cleanly. `tests/poa4` holds a file 0.5.0 wrote.
+- Faster, with the same bytes: Vorbis compresses and extracts in about
+  half the time of 0.4.0; Theora and Speex take 15 to 20%
+  less.
+- 7-Zip filter: an Ogg file with no end-of-stream page is no longer joined
+  to the next one in a solid block (three such files and their copies:
+  5.34 MB -> 2.73 MB).
+- Fuzzed with AFL++ (`tools/fuzz`): a damaged `.poa` could decode past its
+  end for a very long time or stop on an internal error; both are now
+  refused at once. A Speex packet with a 16-bit field over 32767 stopped
+  the compression with an error; it now goes as bytes.
+- PNG covers no longer depend on PPA's test variables in the environment.
+- poa1 (zpaq-std), libpoa's functions and the command line do not change.
+
 ## 0.4.0 (19/12/2026)
 
 - A zpaq-std plugin: the codec **poa1** for `-sa`/`-sae`/`-sat`, Ogg files

@@ -16,7 +16,8 @@ On every platform CI (`.github/workflows/ci.yml`, running
   Opus read and written back, both models coded and decoded);
 - runs the command's 32 checks (`pas/tests/cli.sh`), `poa selftest`, the
   round trip of every sample, and a name in UTF-8 (`señal 動画.ogg`);
-- extracts the `.poa` files 0.1.0 wrote (`tests/poa1/`), byte for byte;
+- extracts the 32 `.poa` files earlier releases and this one wrote
+  (`tests/poa1/` to `tests/poa4/`), byte for byte;
 - runs libpoa's C test (`pas/lib/test_lib.c`): threads, the filter, the
   `poa_vorbis_*` functions, and some 700 damaged streams;
 - on Linux x86-64, an archive through 7-Zip with the plugin.
@@ -36,7 +37,10 @@ one back; the 13 `.poa` files of `tests/poa1` extracted byte for byte;
 `-th 1` writing the same `.poa` as several threads; libpoa's C test
 against `poa.dll` (96 checks, 0 failures); and 7-Zip with `poa.dll` in its
 `Codecs` folder (`03 7F 50` listed, an archive of the samples written,
-tested and extracted, every file back). Everything passed. The kit is
+tested and extracted, every file back). Everything passed. On 21/12/2026,
+before 0.5.0, the same kit (9 samples, the 32 reference files, 104 checks
+of libpoa) passed on the same five systems, with CI's binaries of commit
+e617b0b (0.5.0's code but for the version number). The kit is
 `scripts/vm-kit.sh` and `scripts/vm-test.bat`.
 
 ## Requirements

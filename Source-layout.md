@@ -20,8 +20,8 @@
 | `pas/poafs.pas`, `poapack.pas`, `poastage.pas`, `poathread.pas`, `poalimits.pas`, `poacpu.pas`, `poasysinfo.pas`, `poabench.pas`, `poaselftest.pas`, `poareport.pas`, `poaconsole.pas`, `poaheap.pas`, `poablake3.pas` | the family's command machinery, from PJA (through PMPA): durable writes, threads, limits, BLAKE3, the Windows console, the library's heap |
 | `pas/lib/` | libpoa: `poalib.pas`, the filter (`poafilter.c`), the 7-Zip side (`poa7z.c`), `poa.h`, the C test |
 | `pas/tests/` | the unit tests and the command's checks |
-| `tests/ogg/` | 27 samples, every codec |
-| `tests/poa1/` | `.poa` files written by 0.1.0, read by every later release |
+| `tests/ogg/` | 29 samples, every codec |
+| `tests/poa1/` to `tests/poa4/` | `.poa` files of each format, written by the release that brought it, read by every later one |
 | `vendor/pja`, `vendor/ppa` | PJA 0.9.15 and PPA 0.7.3, untouched, for cover art |
 | `doc/` | `CLI.md`, `LIBRARY.md`, `STABILITY.md`, libopus's license |
 | `tools/`, `scripts/` | table generators, the selftest's samples, the 32-bit FreePascal, the VM kit |

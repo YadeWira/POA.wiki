@@ -6,7 +6,7 @@ the Ogg container is rebuilt byte for byte from its packets: a page costs a
 few bits (its segment count, flags, granule position, sequence number and
 CRC, each against a prediction), and the lacing is never stored.
 
-## Modelled (0.3.0)
+## Modelled (0.5.0)
 
 | what | how | test samples |
 |---|---|---|
@@ -16,10 +16,10 @@ CRC, each against a prediction), and the lacing is never stored.
 | **Opus SILK and hybrid** frames (speech; since 0.2.0) | the SILK layer read down to its symbols (gains, LSFs, pitch, LTP, pulses, signs, the LBRR copies too), a hybrid frame's CELT layer from band 17; the same model; each frame re-encoded and compared first | 65 to 94% of the file; 20 speech files: 78.91% |
 | **Theora** video frames (since 0.3.0) | read down to their symbols (coded block runs, macro block modes, motion vectors, block qi, DCT tokens) with the codebooks of the stream's setup header (as libtheora 1.2 reads them), and coded with a context-mixing model; each frame re-encoded and compared first | 13 corpus videos, 47.8 MB: 77.00% (0.2.x: 87.90%; 7-Zip `-mx=9`: 89.5%) |
 | **Speex** packets (since 0.3.0) | read down to their fields (LSP, pitch, gains, codebook indices, in-band messages, the wideband layers) with the mode of the stream's header (as libspeex 1.2 reads them), and coded with a context-mixing model | 5 files, 6.3 MB: 77.62% (0.2.x: 89.45%) |
-| **FLAC** frames in Ogg (since 0.3.0) | read down to their fields and residuals (RFC 9639), the CRCs worked out rather than stored; the residuals through a context-mixing model with a match model for repeated audio | 18 Ogg FLAC files of libFLAC and ffmpeg, 126 MB: 89.55% (0.2.x: 92.83%); repeated or synthetic audio far lower |
+| **FLAC** frames in Ogg (since 0.3.0) | read down to their fields and residuals (RFC 9639), the CRCs worked out rather than stored; each residual less what adaptive filters predict from the ones before it (since 0.5.0), through a context-mixing model with a match model for repeated audio | 18 Ogg FLAC files of libFLAC and ffmpeg, 126 MB: 82.68% (0.4.0: 89.55%; 0.2.x: 92.83%); repeated or synthetic audio far lower |
 | **Cover art** in comment headers (`METADATA_BLOCK_PICTURE`), Vorbis and Opus | taken out of its base64; a JPEG through [PJA](https://github.com/YadeWira/PJA) 0.9.15's codec, a PNG through [PPA](https://github.com/YadeWira/PPA) 0.7.3's | a file with a 17.6 KB JPEG cover: 60% |
 
-## As bytes (0.3.0)
+## As bytes (0.5.0)
 
 Their packets go through a byte model (contexts of the last 1 to 3 bytes,
 and a match model over every byte coded so far in the file, so a packet
@@ -49,7 +49,7 @@ A packet or frame is modelled only if it is rebuilt exactly
 from what was read; otherwise it goes as bytes. And `poa a` decompresses
 the whole `.poa` and compares it with the input before writing it, so a
 case the model gets wrong can only cost size, never the file. The test
-sets: the 27 samples in `tests/ogg` on every CI platform, and 58 Ogg
+sets: the 29 samples in `tests/ogg` on every CI platform, and 58 Ogg
 files of a sample corpus (Vorbis 1.0 to 1.3.7 and other encoders, Opus,
 Speex, Theora).
 
