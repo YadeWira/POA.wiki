@@ -15,7 +15,8 @@ Put `poa.dll` (`poa.so` on Linux, `poa.dylib` on macOS; x64 for 64-bit
 ```
 
 (in 7-Zip's window: **Parameters** `0=POA 1=LZMA2`). POA goes first in the
-chain as a filter: in the solid block it finds each Ogg file, recompresses
+chain as a filter: in the solid block it finds each Ogg file (and, since
+0.6.0, each `.flac` one), recompresses
 it when it comes back byte for byte, and passes every other byte on, so
 LZMA2 still sees them. Extracting needs the plugin too. The method ID is
 `03 7F 50`, experimental until POA has its own (1.0.0).
@@ -24,7 +25,7 @@ LZMA2 still sees them. Extracting needs the plugin too. The method ID is
 
 | function | what it does |
 |---|---|
-| `poa_compress` / `poa_decompress` | one Ogg file in memory -> a `.poa` (the command's format) and back |
+| `poa_compress` / `poa_decompress` | one Ogg file, or a `.flac` one (since 0.6.0), in memory -> a `.poa` (the command's format) and back |
 | `poa_filter_encode` / `poa_filter_decode` | the filter over a stream of any bytes, by callbacks |
 | `poa_vorbis_compress` / `poa_vorbis_decompress` | Vorbis packets without Ogg (FMOD's FSB5) -> a `.poa` and back (0.1.0) |
 | `poa_free` | frees what the library returned |
@@ -38,7 +39,7 @@ void *out; size_t n;
 if (poa_compress(data, size, &out, &n, 1) == POA_OK) {
   /* out holds n bytes of .poa */
   poa_free(out);
-}  /* POA_E_NOT_TAKEN: not Ogg, or not smaller: keep the file as it is */
+}  /* POA_E_NOT_TAKEN: not Ogg or FLAC, or not smaller: keep the file as it is */
 ```
 
 ## Vorbis packets without Ogg

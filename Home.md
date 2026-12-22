@@ -1,7 +1,7 @@
 # POA wiki
 
 **POA** (packOGG Algorithm) recompresses **Ogg** files (Vorbis, Opus,
-FLAC, Speex, Theora) without losing a byte: `poa a song.ogg` writes
+FLAC, Speex, Theora) and **`.flac`** files without losing a byte: `poa a song.ogg` writes
 `song.ogg.poa`, and `poa x` gives back the very file. Compressing checks
 the result before writing it; extracting checks the size and a BLAKE3
 hash.

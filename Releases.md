@@ -5,6 +5,24 @@ and published with `SHA256SUMS`
 ([releases](https://github.com/YadeWira/POA/releases)). What each one
 writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/doc/STABILITY.md).
 
+## 0.6.0 (22/12/2026)
+
+- Native **`.flac`** files, in `poa`, libpoa and the 7-Zip filter: the
+  metadata, every frame and any bytes around them (ID3 tags, padding,
+  cut or damaged files) come back byte for byte.
+- A new model for FLAC audio, in `.flac` and in Ogg: 19 `.flac` files of
+  music and voice, 16 and 24 bits (84.1 MB): 92.55%. It takes less than
+  half the time of 0.5.0's to extract, and 68 MB of memory instead of 94.
+- The covers of FLAC metadata (PICTURE blocks, and
+  `METADATA_BLOCK_PICTURE` in the comments): a JPEG through PJA, a PNG
+  through PPA, as in Vorbis and Opus.
+- Fixed: a Vorbis or Opus file with two or more cover pictures was
+  refused with an internal error (every release before this one).
+- The `.poa` format 5, for files with FLAC; any other file is written as
+  format 1, 2 or 3, byte for byte as before. 0.5.0 and earlier refuse
+  format 5 cleanly. `tests/poa5` holds 4 files 0.6.0 wrote.
+- poa1 (zpaq-std), libpoa's functions and the command line do not change.
+
 ## 0.5.0 (22/12/2026)
 
 - FLAC in Ogg: a residual is coded less what adaptive filters predict from

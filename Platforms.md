@@ -40,7 +40,11 @@ against `poa.dll` (96 checks, 0 failures); and 7-Zip with `poa.dll` in its
 tested and extracted, every file back). Everything passed. On 21/12/2026,
 before 0.5.0, the same kit (9 samples, the 32 reference files, 104 checks
 of libpoa) passed on the same five systems, with CI's binaries of commit
-e617b0b (0.5.0's code but for the version number). The kit is
+e617b0b (0.5.0's code but for the version number). On 22/12/2026, before
+0.6.0, again (11 samples, a native FLAC file and one with two covers
+among them; the 36 reference files; 114 checks of libpoa), with CI's
+binaries of commit 934c025 (0.6.0's code but for the version number).
+The kit is
 `scripts/vm-kit.sh` and `scripts/vm-test.bat`.
 
 ## Requirements

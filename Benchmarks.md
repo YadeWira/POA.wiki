@@ -4,7 +4,8 @@ POA 0.5.0, measured 21/12/2026 on a Xeon E5-2697A v4 (Linux), every
 output extracted and compared with its input. The sets below and the
 archive ran at the same time, each on its own cores, every tool alike.
 The figures by kind of file are 0.3.0's (19/12/2026) for all but FLAC:
-0.5.0 writes the same bytes for them.
+0.5.0 writes the same bytes for them, and so does 0.6.0 for every file
+without FLAC.
 
 ## Against other compressors
 
@@ -76,7 +77,23 @@ By kind, `poa a` against 7-Zip `-mx=9` of the same files:
 | 11 Opus, 7.7 MB | **90.0%** | 94.8% |
 | 4 Speex, 6.3 MB | **77.6%** | 92.8% |
 | 13 Theora, 47.8 MB | **77.0%** | 89.5% |
-| 18 Ogg FLAC, 126 MB | **82.7%** (0.4.0: 89.6%) | not measured |
+
+## FLAC (0.6.0)
+
+19 `.flac` files (libFLAC 1.4.3 and 1.5.0, ffmpeg, flake, CUETools;
+music and voice, 44.1 to 192 kHz, 16 and 24 bits; 84.1 MB), measured
+22/12/2026, each one extracted and compared: **92.55%**.
+
+| kind | result |
+|---|---|
+| CD music, 16-bit stereo | 86 to 94% |
+| voice, 16-bit mono | 86% |
+| 24 bits, 48 and 96 kHz | 97 to 98% |
+| 24 bits, 192 kHz | 99% |
+| small files with a cover | 75 to 77% |
+
+(Releases before 0.6.0 gave a figure of 82.7% for Ogg FLAC; those 18
+files had long repeated and synthetic parts, easier than real music.)
 
 ## Speed and memory
 
