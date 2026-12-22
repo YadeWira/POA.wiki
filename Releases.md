@@ -26,6 +26,9 @@ writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/d
   the compression with an error; it now goes as bytes.
 - PNG covers no longer depend on PPA's test variables in the environment.
 - poa1 (zpaq-std), libpoa's functions and the command line do not change.
+- Known problem, in every release so far: a Vorbis or Opus file with two or
+  more cover pictures is refused with an internal error (the file is not
+  touched). Fixed in `main` for the next release.
 
 ## 0.4.0 (19/12/2026)
 
