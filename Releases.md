@@ -5,7 +5,7 @@ and published with `SHA256SUMS`
 ([releases](https://github.com/YadeWira/POA/releases)). What each one
 writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/doc/STABILITY.md).
 
-## 0.5.0 (21/12/2026)
+## 0.5.0 (22/12/2026)
 
 - FLAC in Ogg: a residual is coded less what adaptive filters predict from
   the residuals before it (and, in a stereo frame, from the other
