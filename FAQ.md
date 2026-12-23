@@ -23,12 +23,14 @@ that does not verify stays as `NAME.corrupt`. POA does not repair a
 
 **Threads?**
 `-th N` works on N files at once (8 at most by default). One file is coded
-on one thread, and its `.poa` is the same whatever the threads.
+on one thread; since 0.6.1 `poa a` checks it on a second one meanwhile, if
+there is one to spare. The `.poa` is the same whatever the threads.
 
 **Why is it slower than the encoder?**
 Its context models cost as much to decode as to code: about 330 KB/s of
 Vorbis to extract on one thread, and half that to compress (which also
-extracts, to verify). For many files, use the threads.
+extracts, to verify; since 0.6.1 on a second thread, which takes about
+half the time). For many files, use the threads.
 
 **Is it the successor of an older tool?**
 No: POA is new, with its own format. It does not read balrogg's files nor

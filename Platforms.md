@@ -44,6 +44,8 @@ e617b0b (0.5.0's code but for the version number). On 22/12/2026, before
 0.6.0, again (11 samples, a native FLAC file and one with two covers
 among them; the 36 reference files; 114 checks of libpoa), with CI's
 binaries of commit 934c025 (0.6.0's code but for the version number).
+On 23/12/2026, before 0.6.1, the same kit, with CI's binaries of commit
+04c3014 (0.6.1's code but for the version number).
 The kit is
 `scripts/vm-kit.sh` and `scripts/vm-test.bat`.
 

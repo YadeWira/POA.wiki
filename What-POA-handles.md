@@ -9,7 +9,7 @@ CRC, each against a prediction), and the lacing is never stored.
 Since 0.6.0 it takes native `.flac` files too, with whatever is around
 the stream (an ID3 tag before or after it, padding, damaged frames).
 
-## Modelled (0.6.0)
+## Modelled (0.6.1)
 
 | what | how | test samples |
 |---|---|---|
@@ -22,7 +22,7 @@ the stream (an ID3 tag before or after it, padding, damaged frames).
 | **FLAC** frames, in Ogg (since 0.3.0) and in `.flac` files (since 0.6.0) | read down to their fields and residuals (RFC 9639), the CRCs worked out rather than stored; each residual less what adaptive filters predict from the ones before it (since 0.5.0), through a context-mixing model with a match model for repeated audio | 19 `.flac` files of music and voice, 84.1 MB: 92.55% (CD music 86 to 94%, 24 bits 97 to 99%); repeated or synthetic audio far lower |
 | **Cover art** in comment headers (`METADATA_BLOCK_PICTURE`) of Vorbis and Opus, and in FLAC metadata (since 0.6.0) | taken out of its base64; a JPEG through [PJA](https://github.com/YadeWira/PJA) 0.9.15's codec, a PNG through [PPA](https://github.com/YadeWira/PPA) 0.7.3's | a file with a 17.6 KB JPEG cover: 60% |
 
-## As bytes (0.6.0)
+## As bytes (0.6.1)
 
 Their packets go through a byte model (contexts of the last 1 to 3 bytes,
 and a match model over every byte coded so far in the file, so a packet

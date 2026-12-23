@@ -5,6 +5,20 @@ and published with `SHA256SUMS`
 ([releases](https://github.com/YadeWira/POA/releases)). What each one
 writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/doc/STABILITY.md).
 
+## 0.6.1 (23/12/2026)
+
+- `poa a` takes about half the time for one file: a second thread checks
+  the stream while it is written, when there is a thread to spare (fewer
+  files than threads, or the last ones of a batch), with twice the memory
+  for that file (up to about 190 MB). libpoa and the 7-Zip filter do the
+  same when they are given two threads or more. A batch with more files
+  than threads gains only what the next point gives.
+- Opus takes about 20% less processor time to compress and to extract;
+  Theora and Speex, about 8% less to compress.
+- The same `.poa`, byte for byte, as 0.6.0 for every file; no new format.
+  `-th 1` works as before: one thread, the check after.
+- Times: [Benchmarks](Benchmarks#speed-and-memory).
+
 ## 0.6.0 (22/12/2026)
 
 - Native **`.flac`** files, in `poa`, libpoa and the 7-Zip filter: the

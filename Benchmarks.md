@@ -99,4 +99,21 @@ files had long repeated and synthetic parts, easier than real music.)
 
 One thread holds one file. Vorbis: about 330 KB/s to extract and 180 KB/s
 to compress with verification, about 90 MB of model tables. Opus: about
-420 KB/s to extract. `-th N` works on N files at once.
+420 KB/s to extract (0.6.1: about 20% faster). `-th N` works on N files at
+once; since 0.6.1 a thread with no file left checks another's while it is
+coded.
+
+0.6.1 against 0.6.0, one file at a time with the default threads, whole
+command, the binaries of each release, 23/12/2026 (14 files; the same
+`.poa` from both; both ran side by side on a machine with other work, load
+average 17 on 64 threads: compare the columns, not the times with other
+tables):
+
+| files | compress, 0.6.0 | compress, 0.6.1 | extract, 0.6.0 | extract, 0.6.1 |
+|---|---|---|---|---|
+| Vorbis (3) | 40.0 s | 21.4 s | 21.2 s | 20.6 s |
+| Opus, music (3) | 28.4 s | 13.3 s | 12.2 s | 9.4 s |
+| Opus, speech (2) | 3.1 s | 1.6 s | 1.3 s | 1.2 s |
+| Theora (2) | 27.8 s | 16.3 s | 12.2 s | 11.7 s |
+| Speex (2) | 1.7 s | 1.0 s | 0.9 s | 0.8 s |
+| FLAC (2) | 6.7 s | 3.9 s | 3.0 s | 3.1 s |

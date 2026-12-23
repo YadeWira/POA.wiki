@@ -44,7 +44,7 @@ program), and reads and prints names in Unicode: a name such as
 | `-o PATH` | output name with one input; a directory if it exists or ends in `/` |
 | `--output-dir=DIR` | output directory |
 | `-f`, `--force` | replace an existing output (only with something that verified); never the input itself |
-| `-th N`, `--threads=N` | files worked on at once, the largest first; by default the processors, up to 8. A file is coded on one thread; the `.poa` is the same bytes whatever the threads |
+| `-th N`, `--threads=N` | files worked on at once, the largest first; by default the processors, up to 8. A file is coded on one thread; since 0.6.1 `a` checks it on a second one meanwhile, if there is one to spare. The `.poa` is the same bytes whatever the threads |
 | `--no-verify` | `a`: skip decompressing the stream before writing (about twice as fast; the `.poa` is the same bytes) |
 | `--max-output=SIZE` | `x`, `t`: refuse an original declared above SIZE (`256M` by default; `0` = no limit) |
 | `--keep-corrupt` | `x`: keep an output that does not verify as `NAME.corrupt` |

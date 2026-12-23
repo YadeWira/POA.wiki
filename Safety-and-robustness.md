@@ -7,7 +7,9 @@ written.
 
 - **Before writing a `.poa`**, `poa a` decodes it in memory and compares
   the result with the input, byte for byte (`--no-verify` skips this; the
-  bytes are the same).
+  bytes are the same). Since 0.6.1 this can run beside the encoder, on a
+  second thread; if that check fails or cannot be made, the whole one is
+  done after, before anything is written.
 - **Before writing an original**, `poa x` checks its size and its
   BLAKE3-128, both stored in the `.poa` header.
 - **Inside the codec**, a Vorbis packet or an Opus frame is modelled only

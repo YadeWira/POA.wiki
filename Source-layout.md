@@ -15,6 +15,7 @@
 | `pas/poadict.inc` | the Vorbis header dictionary: libvorbis's setups and vendor strings (made by `scripts/mkdict.py`) |
 | `pas/poacover.pas` | cover art in comment headers: base64, `METADATA_BLOCK_PICTURE`, JPEG through PJA, PNG through PPA |
 | `pas/poavpk.pas` | Vorbis packets without Ogg (FSB5) put in an Ogg stream and taken back |
+| `pas/poapipe.pas` | the coded bytes from the encoder to the decoder that checks them on another thread |
 | `pas/poabits.pas` | bit reading and writing as Vorbis packs them |
 | `pas/poainfo*.pas` | `poa info` and `poa report`: the structure of Ogg files and `.poa` files |
 | `pas/poafs.pas`, `poapack.pas`, `poastage.pas`, `poathread.pas`, `poalimits.pas`, `poacpu.pas`, `poasysinfo.pas`, `poabench.pas`, `poaselftest.pas`, `poareport.pas`, `poaconsole.pas`, `poaheap.pas`, `poablake3.pas` | the family's command machinery, from PJA (through PMPA): durable writes, threads, limits, BLAKE3, the Windows console, the library's heap |
