@@ -9,11 +9,15 @@
    vectors, read with libopus's range decoder and bit allocation
    (`poaopus`). Each is written back from those symbols and compared:
    only what comes back bit for bit is modelled.
-3. **Model and code.** Each symbol is a few binary decisions, each
-   predicted by context tables (hashed contexts: the band, the position,
-   the same place in the packet before, the neighbours), mixed by three
-   mixers and a second layer, refined by APMs, and coded with one
-   arithmetic coder (`poavbmodel`, `poaopmodel`, `poacm`). The original
+3. **Rebuild what the symbols mean** (since 0.7.0), in integers: a Theora
+   frame's picture, an Opus frame's spectrum, a FLAC frame's samples, the
+   excitation of a Speex voice, the Vorbis packets most like this one.
+   Then **model and code**: each symbol is a few binary decisions, each
+   predicted by what was rebuilt and by context tables (the band, the
+   position, the same place before, the neighbours), mixed by sets of
+   learnt weights, refined by APMs, and coded with one arithmetic coder
+   (`poavb6`, `poaop6`, `poath6`, `poafl6`, `poasx6`; the older models,
+   for older `.poa` files, in `poavbmodel` and the others). The original
    coder's own probabilities are one of the inputs. Headers go against a
    dictionary of libvorbis's setups; cover art through PJA or PPA; the
    rest as bytes.

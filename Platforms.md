@@ -5,7 +5,7 @@
 | Linux | x86-64 | built and tested in CI, libpoa and the 7-Zip plugin included; developed here |
 | Linux | arm64 | built and tested in CI on ARM runners; streams byte-identical to x86-64 |
 | Linux | x86 (32-bit) | built and tested in CI; streams byte-identical to x86-64 |
-| macOS | arm64 (Apple silicon) | built and tested in CI; streams byte-identical to x86-64 |
+| macOS | arm64 (Apple silicon) | built and tested in CI only, not tried on a real Mac; streams byte-identical to x86-64 |
 | Windows | x64 | built (clang, MinGW-w64) and tested in CI; 0.1.0 also checked in Windows 7 SP1 and Windows 10 VMs |
 | Windows | x86 | built (gcc, MinGW-w64) and tested in CI; 0.1.0 also checked in Windows XP SP3, Windows 7 SP1 and Windows 10 VMs |
 
@@ -16,8 +16,8 @@ On every platform CI (`.github/workflows/ci.yml`, running
   Opus read and written back, both models coded and decoded);
 - runs the command's 32 checks (`pas/tests/cli.sh`), `poa selftest`, the
   round trip of every sample, and a name in UTF-8 (`señal 動画.ogg`);
-- extracts the 32 `.poa` files earlier releases and this one wrote
-  (`tests/poa1/` to `tests/poa4/`), byte for byte;
+- extracts the 60 `.poa` files earlier releases and this one wrote
+  (`tests/poa1/` to `tests/poa6/`), byte for byte;
 - runs libpoa's C test (`pas/lib/test_lib.c`): threads, the filter, the
   `poa_vorbis_*` functions, and some 700 damaged streams;
 - on Linux x86-64, an archive through 7-Zip with the plugin.
@@ -46,6 +46,9 @@ among them; the 36 reference files; 114 checks of libpoa), with CI's
 binaries of commit 934c025 (0.6.0's code but for the version number).
 On 23/12/2026, before 0.6.1, the same kit, with CI's binaries of commit
 04c3014 (0.6.1's code but for the version number).
+On 25/12/2026, before 0.7.0, again (the reference files of format 6 among
+them), with CI's binaries of commit c0b2a49 (0.7.0's code but for the
+version number).
 The kit is
 `scripts/vm-kit.sh` and `scripts/vm-test.bat`.
 

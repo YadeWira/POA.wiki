@@ -12,7 +12,7 @@ written.
   done after, before anything is written.
 - **Before writing an original**, `poa x` checks its size and its
   BLAKE3-128, both stored in the `.poa` header.
-- **Inside the codec**, a Vorbis packet or an Opus frame is modelled only
+- **Inside the codec**, a packet or frame is modelled only
   if it is rebuilt exactly from the symbols read; otherwise it goes as
   bytes.
 - **Outputs** are written to a temporary in the output's folder, flushed
@@ -42,8 +42,8 @@ written.
   files: every one refused, none gave a wrong file. balrogg 1.7.4 on the
   same files and flips: every one refused too.
 - A `.poa` of a newer format is refused with a message saying which
-  format it is: "a .poa of format 5, which this version does not read
-  (it reads 1 to 4)".
+  format it is: "a .poa of format 6, which this version does not read
+  (it reads 1 to 5)".
 
 ## Against balrogg 1.7.4
 

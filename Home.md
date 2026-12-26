@@ -14,7 +14,7 @@ hash.
 | [[Benchmarks]] | against balrogg, xz, zstd and archivers |
 | [[Safety and robustness|Safety-and-robustness]] | what is checked, damaged files |
 | [[Reporting bugs|Reporting-bugs]] | `poa report` and what it sends |
-| [[The zpaq-std plugin|The-zpaq-std-plugin]] | not yet |
+| [[The zpaq-std plugin|The-zpaq-std-plugin]] | codec poa1: Ogg Vorbis inside zpaq archives |
 | [[Library and 7-Zip|Library-and-7-Zip]] | libpoa, the 7-Zip plugin, FSB5 |
 | [[Platforms]] | where it is built and tested |
 | [[Building]] | from source, the tests |

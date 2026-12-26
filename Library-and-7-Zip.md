@@ -31,7 +31,8 @@ LZMA2 still sees them. Extracting needs the plugin too. The method ID is
 | `poa_free` | frees what the library returned |
 
 Every function may be called from several threads at once; each thread
-has its own model (about 90 MB while it codes Vorbis). No exception leaves
+has its own model (about 60 MB while it codes Vorbis, 80 to 120 MB for a
+stereo FLAC file of up to 10 MB, more with more channels). No exception leaves
 the library.
 
 ```c
@@ -52,5 +53,5 @@ rate, and the setup or just its CRC32, which POA looks up in its
 dictionary of libvorbis's setups. The `.poa` is checked before it is
 given, and `poa_vorbis_decompress` gives the packets back. Measured on
 five banks of a game (452 sounds, 22.9 MB of Vorbis data): every sound
-back, 89.1% of the data (with 0.1.0, about 170 KB/s to decompress on one
-thread; the Vorbis model is about twice as fast since 0.5.0).
+back, 88.4% of the data, about 470 KB/s to decompress on one thread
+(0.6.1: about 40% slower).

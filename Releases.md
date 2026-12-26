@@ -5,6 +5,42 @@ and published with `SHA256SUMS`
 ([releases](https://github.com/YadeWira/POA/releases)). What each one
 writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/doc/STABILITY.md).
 
+## 0.7.0 (25/12/2026)
+
+- **Format 6**: a new model for each of the five codecs. Each one rebuilds
+  what the symbols mean (the picture, the spectrum, the sound, the voice)
+  and predicts the next ones from it. Against 0.6.1, on the same files:
+
+  | set | 0.6.1 | 0.7.0 | time to compress / extract |
+  |---|---|---|---|
+  | Vorbis, 45 files | 81.55% | 79.09% | -38% / -39% |
+  | Opus, 11 files | 89.89% | 86.39% | -19% / -17% |
+  | Opus speech, 20 files | 78.91% | 77.20% | -14% / -17% |
+  | Theora, 13 videos | 77.00% | 67.98% | -34% / -27% |
+  | Speex, 4 files | 77.62% | 75.82% | -28% / -29% |
+  | FLAC, 24 files | 92.89% | 90.52% | -16% / -23% |
+
+- FLAC audio that repeats exactly (loops) is found over the whole file:
+  three such files of the corpus went from 86 to 94% to 19 to 29%.
+- Vorbis takes a third less memory to extract; FLAC takes more with more
+  than two channels or 24 bits (a 6-channel file of 9 MB: 127 MB instead
+  of 84; a 24-bit stereo one of 10 MB: 121 instead of 88), and about the
+  same for 16-bit stereo.
+- Fixed: some Vorbis files whose floors (type 0) have more than 32 bits of
+  amplitude stopped `poa a` with an internal error in every earlier
+  release; the packets of such a stream now go as bytes.
+- Known: a few synthetic or very short files come out larger than with
+  0.6.1: Speex of pure tones, chords and pulses, by 1 to 6%; some FLAC, by
+  up to 1%; some Vorbis files of under 20 KB, most by under 3% and one by
+  12% (229 bytes).
+- 0.6.1 and earlier refuse format 6 cleanly; every `.poa` and 7-Zip
+  archive they wrote opens in 0.7.0. `tests/poa6` holds 24 files 0.7.0
+  wrote. A file with nothing for a model is written as format 1, as
+  before.
+- libpoa's functions and the command line do not change; the 7-Zip
+  plugin and `poa_vorbis_*` write format 6. The poa1 codec of zpaq-std
+  does not change.
+
 ## 0.6.1 (23/12/2026)
 
 - `poa a` takes about half the time for one file: a second thread checks

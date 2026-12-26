@@ -9,7 +9,7 @@ platform:
 | Linux x86-64 | `poa-VERSION-linux-x86_64.tar.gz` | glibc 2.34 or later (Debian 12, Ubuntu 22.04, RHEL 9 and newer) |
 | Linux x86 (32-bit) | `poa-VERSION-linux-x86.tar.gz` | glibc 2.34 or later |
 | Linux arm64 | `poa-VERSION-linux-arm64.tar.gz` | glibc 2.34 or later |
-| macOS arm64 (Apple silicon) | `poa-VERSION-macos-arm64.tar.gz` | not signed, see below |
+| macOS arm64 (Apple silicon) | `poa-VERSION-macos-arm64.tar.gz` | tested in CI only, not on a real Mac; not signed, see below |
 | Windows x64 | `poa-VERSION-windows-x64.zip` | 0.1.0 checked on Windows 7 SP1 and Windows 10 |
 | Windows x86 (32-bit) | `poa-VERSION-windows-x86.zip` | 0.1.0 checked on Windows XP SP3, 7 SP1 and 10 |
 
@@ -24,8 +24,9 @@ the expected bytes and extracted.
 
 The same release has, for each platform, libpoa with the 7-Zip codec
 (`poa-VERSION-lib-*`: `poa.dll`, `poa.so` or `poa.dylib`, `poa.h`,
-`LIBRARY.md`), see [[Library and 7-Zip|Library-and-7-Zip]]. There is no
-zpaq-std plugin yet ([[The zpaq-std plugin|The-zpaq-std-plugin]]).
+`LIBRARY.md`), see [[Library and 7-Zip|Library-and-7-Zip]]. The
+zpaq-std codec is in `poa-VERSION-zpaqstd-*`
+([[The zpaq-std plugin|The-zpaq-std-plugin]]).
 
 ## Checking the download
 

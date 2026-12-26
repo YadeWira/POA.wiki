@@ -27,7 +27,7 @@ on one thread; since 0.6.1 `poa a` checks it on a second one meanwhile, if
 there is one to spare. The `.poa` is the same whatever the threads.
 
 **Why is it slower than the encoder?**
-Its context models cost as much to decode as to code: about 330 KB/s of
+Its context models cost as much to decode as to code: about 510 KB/s of
 Vorbis to extract on one thread, and half that to compress (which also
 extracts, to verify; since 0.6.1 on a second thread, which takes about
 half the time). For many files, use the threads.
