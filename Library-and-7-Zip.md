@@ -53,5 +53,7 @@ rate, and the setup or just its CRC32, which POA looks up in its
 dictionary of libvorbis's setups. The `.poa` is checked before it is
 given, and `poa_vorbis_decompress` gives the packets back. Measured on
 five banks of a game (452 sounds, 22.9 MB of Vorbis data): every sound
-back, 88.4% of the data, about 470 KB/s to decompress on one thread
-(0.6.1: about 40% slower).
+back, 88.4% of the data. Since 0.7.1 the library keeps its models
+between calls (up to 16, about 21 MB each; 2 on 32 bits), so a short sound
+no longer pays for making them: about 29 ms for one of 16 KB, half of what
+0.7.0 took. Unloading the library gives them back; load it once.

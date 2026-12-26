@@ -5,6 +5,24 @@ and published with `SHA256SUMS`
 ([releases](https://github.com/YadeWira/POA/releases)). What each one
 writes and reads: [doc/STABILITY.md](https://github.com/YadeWira/POA/blob/main/doc/STABILITY.md).
 
+## 0.7.1 (26/12/2026)
+
+- Short Vorbis sounds (`poa_vorbis_decompress`, FMOD's FSB5): libpoa keeps
+  its models between calls. 62 sounds of some 16 KB, one thread: 57 ms a
+  call with 0.7.0, about 29 now; 202 sounds of every size, 8 threads: 127
+  and about 90 ms of processor time, 328 and 271 MB at the peak.
+- Ogg Vorbis, 45 files: 13% less time to extract, 8% less to compress.
+  FLAC, Opus and Speex take about the same on 64 bits.
+- 32-bit x86: the Linux build of 0.7.0 ran FLAC's model without vector
+  instructions. A FLAC file of 3.2 MB: 23 to 25 s to compress and 20 to
+  extract with 0.7.0, 6.2 and 4.6 s now; Vorbis, less than half the time;
+  Opus, about a third less.
+- The 32-bit x86 builds need a processor with SSE2; on an older one `poa`
+  says so and stops ([[Platforms]]).
+- No new format: every `.poa` is byte for byte the one 0.7.0 writes (179
+  files compared on 64 bits, 136 on 32). libpoa's functions, the command
+  line and the poa1 codec do not change.
+
 ## 0.7.0 (25/12/2026)
 
 - **Format 6**: a new model for each of the five codecs. Each one rebuilds

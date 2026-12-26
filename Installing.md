@@ -7,11 +7,11 @@ platform:
 | platform | archive | notes |
 |---|---|---|
 | Linux x86-64 | `poa-VERSION-linux-x86_64.tar.gz` | glibc 2.34 or later (Debian 12, Ubuntu 22.04, RHEL 9 and newer) |
-| Linux x86 (32-bit) | `poa-VERSION-linux-x86.tar.gz` | glibc 2.34 or later |
+| Linux x86 (32-bit) | `poa-VERSION-linux-x86.tar.gz` | glibc 2.34 or later; a processor with SSE2 |
 | Linux arm64 | `poa-VERSION-linux-arm64.tar.gz` | glibc 2.34 or later |
 | macOS arm64 (Apple silicon) | `poa-VERSION-macos-arm64.tar.gz` | tested in CI only, not on a real Mac; not signed, see below |
-| Windows x64 | `poa-VERSION-windows-x64.zip` | 0.1.0 checked on Windows 7 SP1 and Windows 10 |
-| Windows x86 (32-bit) | `poa-VERSION-windows-x86.zip` | 0.1.0 checked on Windows XP SP3, 7 SP1 and 10 |
+| Windows x64 | `poa-VERSION-windows-x64.zip` | checked on Windows 7 SP1 and Windows 10 |
+| Windows x86 (32-bit) | `poa-VERSION-windows-x86.zip` | checked on Windows XP SP3, 7 SP1 and 10; a processor with SSE2 |
 
 Each archive holds `poa` (`poa.exe` on Windows), the README, the license,
 the command's manual (`CLI.md`), and the licenses and notices of the code

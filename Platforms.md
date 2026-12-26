@@ -49,6 +49,8 @@ On 23/12/2026, before 0.6.1, the same kit, with CI's binaries of commit
 On 25/12/2026, before 0.7.0, again (the reference files of format 6 among
 them), with CI's binaries of commit c0b2a49 (0.7.0's code but for the
 version number).
+On 26/12/2026, before 0.7.1, again (114 checks of libpoa), with CI's
+binaries of commit 3bdace9, the release's own.
 The kit is
 `scripts/vm-kit.sh` and `scripts/vm-test.bat`.
 
@@ -58,3 +60,6 @@ The kit is
 - macOS: Apple silicon; the binaries are not signed
   ([[Installing]]).
 - Windows: see above; the console shows any Unicode name (`poaconsole`).
+- 32-bit x86, Linux and Windows: a processor with SSE2 (Pentium 4, Athlon 64
+  or later) since 0.7.1. On an older one `poa` says so and stops; 0.7.0 ran
+  there, slowly.
